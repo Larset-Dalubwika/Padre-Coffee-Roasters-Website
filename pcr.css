@@ -1666,22 +1666,22 @@ hr {
     transition-duration: all 0.3s ease;
 }
 
-.order:active > .icon {
+.order:active>.icon {
     color: var(--bg);
     transition-duration: 0ms;
 }
 
-.order:active > .order-label > .order-date {
+.order:active>.order-label>.order-date {
     color: var(--mutebg);
     transition-duration: 0ms;
 }
 
-.order:active > .order-status-tag {
+.order:active>.order-status-tag {
     border-color: var(--bg);
     transition-duration: 0ms;
 }
 
-.order:active > .order-reorder {
+.order:active>.order-reorder {
     color: var(--text);
     background-color: var(--bg);
     transition-duration: 0ms;
@@ -1697,7 +1697,7 @@ hr {
 .order-link::after {
     content: '';
     position: absolute;
-    inset: 0;               
+    inset: 0;
     /* these stuff stretches over the whole .order */
 }
 
@@ -1727,6 +1727,7 @@ hr {
     border: 2px solid var(--dark);
     width: 100%;
     height: 250px;
+    overflow: hidden;
 }
 
 .values-container {
@@ -1745,7 +1746,8 @@ hr {
 
 .value-header-container {
     display: flex;
-    gap: 10px;
+    /* gap: 10px; */
+    margin-top: 25px;
 }
 
 .value-header-iconbox {
@@ -1753,15 +1755,42 @@ hr {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 5px;
-    width: 100px;
-    height: 100px;
+    padding: 10px;
+    width: 80px;
+    height: 80px;
     border-radius: 0px 10px 10px 0px;
-    background-color: var(--dark);
-    margin-top: 25px;
+    /* background-color: var(--dark); */
+
+}
+
+.value-header-iconbox svg {
+    width: 100%;
+    height: 100%;
+    color: var(--dark);
 }
 
 .rest {
     flex: 1;
     min-width: 0;
+}
+
+.value-name {
+    font-size: 2.5rem;
+    /* text-transform: uppercase; */
+    line-height: 1;
+    transform: translateY(-5px);
+    letter-spacing: -5%;
+}
+
+.values-col {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.value-desc {
+    width: 100%;
+    height: 100%;
+    padding: 5px 15px 15px 15px;
+    line-height: 1.2;
+    font-weight: 600;
 }
