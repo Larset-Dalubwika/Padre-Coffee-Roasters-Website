@@ -23,10 +23,22 @@
 - I Made `select-item.html`  
   
 
-# November 14, 2026s
+# November 14, 2026
 - Adjusted spacing in index.html
 - Removed the Delivery and Pickup buttons
 - Fixed the image at `select-item.html`
 - Reduced the active spacing of the menu items at `menu.html`
 - I made `cart.html`
+
+# November 15, 2026
+- Fixed `cart.html`'s appearance  
+  
+  
+# November 16, 2026
+- Completed `cart.html`'s design
 - 
+
+# November 23, 2026
+
+
+

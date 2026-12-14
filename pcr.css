@@ -5,12 +5,21 @@
     --mutetext: #3e8138;
     --dark: #052e04;
     --mute: #999999;
+
+    --display: 'Montserrat', sans-serif;
+    --body: 'Noto Sans', sans-serif;
 }
 
 /* :root {
     --bg: black;
+    --mutebg: rgb(14, 14, 14);
     --text: #5ac250;
+    --mutetext: #3e8138;
     --dark: #7be279;
+    --mute: #444444;
+
+    --display: 'Montserrat', sans-serif;
+    --body: 'Noto Sans', sans-serif;
 } */
 
 /* :root {
@@ -36,7 +45,7 @@ html {
 }
 
 body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--body);
     background-color: var(--bg);
     line-height: 1.6;
     margin: 0 auto;
@@ -168,7 +177,7 @@ header {
     border-radius: 10px;
     overflow: hidden;
 
-    background-color: white;
+    background-color: var(--bg);
     /* transition: all 0.3s ease; */
 }
 
@@ -185,14 +194,14 @@ header {
     outline: none;
     padding: 0 10px;
 
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--body);
     font-size: 0.8rem;
     font-weight: 500;
     color: var(--dark);
 }
 
 .search-bar input::placeholder {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--body);
     font-size: 0.8rem;
     font-weight: 500;
     color: var(--dark);
@@ -220,7 +229,7 @@ button {
     justify-content: center;
     flex-shrink: 0;
 
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--body);
     font-size: 0.8rem;
     font-weight: bold;
     color: var(--dark);
@@ -229,7 +238,8 @@ button {
     cursor: pointer;
     border-radius: 10px;
 
-    transition: all 0.3s ease;
+    transition: all 0.1s ease,
+        border 0.1s ease;
 
     gap: 10px;
 }
@@ -239,7 +249,8 @@ button {
 }
 
 button:hover {
-    transform: translateY(-10px);
+    transform: translateY(-3px);
+    /* border: 3px solid var(--dark); */
 }
 
 .a:active {
@@ -248,7 +259,7 @@ button:hover {
 }
 
 button:active {
-    transform: translateY(0px);
+    transform: translateY(5px);
     transition-duration: 0.1s;
 }
 
@@ -392,7 +403,7 @@ button:active {
     border-radius: 10px;
     padding: 5px;
     outline-offset: 0px;
-    outline: 2px solid white;
+    outline: 2px solid var(--bg);
     transition: all 0.3s ease;
 }
 
@@ -450,6 +461,7 @@ button:active {
     padding: 15px;
     overflow: scroll;
     scrollbar-width: none;
+    background-color: var(--mutebg);
 }
 
 .not-sidebar {
@@ -747,6 +759,7 @@ button:active {
     overflow: hidden;
     margin: 50px;
     height: calc(100vh - 170px);
+    border: 2px solid var(--dark);
 }
 
 .splash-img {
@@ -775,8 +788,9 @@ button:active {
 .choices {
     /* width: 100%; */
     margin-right: 150px;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
 }
+
 
 .choice-name {
     /* font-size: 0.8rem; */
@@ -794,6 +808,10 @@ button:active {
     width: auto !important;
     flex: 1;
     min-width: 0;
+}
+
+.choice:hover {
+    font-size: 0.9rem;
 }
 
 .final-choices {
@@ -1726,8 +1744,9 @@ hr {
     border-radius: 10px;
     border: 2px solid var(--dark);
     width: 100%;
-    height: 250px;
+    height: 175px;
     overflow: hidden;
+    margin-bottom: 15px;
 }
 
 .values-container {
@@ -1747,7 +1766,7 @@ hr {
 .value-header-container {
     display: flex;
     /* gap: 10px; */
-    margin-top: 25px;
+    margin-top: 15px;
 }
 
 .value-header-iconbox {
@@ -1784,7 +1803,7 @@ hr {
 
 .values-col {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(1fr, 2fr));
 }
 
 .value-desc {
@@ -1793,4 +1812,217 @@ hr {
     padding: 5px 15px 15px 15px;
     line-height: 1.2;
     font-weight: 600;
+}
+
+.choices-sole {
+    /* padding-top: 100%; */
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 70px - 50px - 2.5rem - 0.8rem - 30px - 50px);
+    margin-bottom: 50px;
+    justify-content: center;
+    transform: translateY(-30px);
+    /* padding-top: calc(50% - 2.5rem - 0.8rem - 30px - 100px); */
+}
+
+.freeze-selection {
+    /* margin: 50px; */
+    height: calc(100vh - 70px);
+}
+
+.info-icon {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    transition-duration: width 0.3s ease, height 0.3s ease;
+}
+
+.choice-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+}
+
+.choice-header .info-icon {
+    margin-left: auto;
+}
+
+.info-text {
+    display: grid;
+    grid-template-rows: 0fr;
+    /* above means info subtext is collapsed */
+    opacity: 0;
+    transition: grid-template-rows 0.2s cubic-bezier(0.75, 0, 0.25, 1), opacity 0.2s cubic-bezier(0.75, 0, 0.25, 1);
+}
+
+.info-text.open {
+    grid-template-rows: 1fr;
+    /* above means info subtext is expanded to its natural height */
+    opacity: 1;
+}
+
+.info-text>.subtext {
+    overflow: hidden;
+    /* this clips the text while collapsed */
+    min-height: 0;
+    /* while this lets the row shrink to 0 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .info-text {
+        transition: none;
+    }
+}
+
+/* pangdugang, pigapaalnas su pagiwag san info subtext */
+
+button.active {
+    background-color: var(--dark);
+    color: var(--bg);
+    transition: all 0.2s cubic-bezier(0.75, 0, 0.25, 1);
+}
+
+
+.dropdown {
+    --arrow: var(--dark);
+
+    width: 100%;
+    height: 40px;
+    padding: 0 40px 0 15px;
+    font-family: var(--body);
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-align: left;
+    color: var(--dark);
+    background-color: var(--bg);
+    border: 2px solid var(--dark);
+    border-radius: 10px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+
+    /* su garod */
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--arrow) 50%),
+        linear-gradient(135deg, var(--arrow) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+
+    transition: all 0.3s ease;
+}
+
+.dropdown:hover {
+    /* transform: translateY(-5px); */
+    font-size: 0.9rem;
+}
+
+.dropdown:open {
+    --arrow: var(--bg);
+    background-color: var(--dark);
+    color: var(--bg);
+    border-radius: 10px 10px 0 0;
+}
+
+.dropdown:focus-visible:not(:open) {
+    outline: 2px solid var(--dark);
+    outline-offset: 3px;
+}
+
+.dropdown option {
+    background-color: var(--bg);
+    color: var(--dark);
+}
+
+
+/* su kaubusan ning lista */
+@supports (appearance: base-select) {
+
+    .dropdown,
+    .dropdown::picker(select) {
+        appearance: base-select;
+    }
+
+    .dropdown {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 15px;
+        background-image: none;
+        /* palitan su garod kangina */
+    }
+
+    /* garod */
+    .dropdown::picker-icon {
+        content: "⮟";
+        transition: rotate 0.3s ease;
+    }
+
+    .dropdown:open::picker-icon {
+        rotate: 180deg;
+    }
+
+    /* su listan */
+    .dropdown::picker(select) {
+        width: anchor-size(width);
+        padding: 0;
+        margin: 0;
+        border: 2px solid var(--dark);
+        border-top: none;
+        border-radius: 0 0 10px 10px;
+        background-color: var(--bg);
+        overflow: hidden;
+        opacity: 0;
+        transition: opacity 0.2s ease, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+    }
+
+    .dropdown:open::picker(select) {
+        opacity: 1;
+    }
+
+    @starting-style {
+        .dropdown:open::picker(select) {
+            opacity: 0;
+        }
+    }
+
+    /* su mga pagapirìan */
+    .dropdown option {
+        padding: 10px 15px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        cursor: pointer;
+        /* transition: background-color 0.15s ease, color 0.15s ease; */
+        transition: all 0.15s cubic-bezier(0.75, 0, 0.25, 1);
+    }
+
+    .dropdown option:hover,
+    .dropdown option:focus-visible {
+        background-color: var(--mutebg);
+        color: var(--text);
+        font-size: 0.9rem;
+        transition: all 0.15s cubic-bezier(0.75, 0, 0.25, 1);
+    }
+
+    .dropdown option:checked {
+        font-weight: 900;
+    }
+
+    .dropdown option::checkmark {
+        /* display: none; */
+        /* tanggalən su comment delimiters sàdi kin ālinən su checkmark */
+    }
+
+    /* pag napaibabà su mga pagapirìan, ibirik su kapurulan sa gilid */
+    .dropdown.open-up:open {
+        border-radius: 0 0 10px 10px;
+    }
+
+    .dropdown.open-up::picker(select) {
+        border: 2px solid var(--dark);
+        border-bottom: none;
+        border-radius: 10px 10px 0 0;
+    }
 }

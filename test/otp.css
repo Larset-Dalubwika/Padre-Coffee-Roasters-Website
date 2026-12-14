@@ -1,0 +1,56 @@
+/* ---------- OTP code boxes ---------- */
+
+/* the row that holds the 6 boxes */
+.otp-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+/* each box. flex: 1 makes all 6 share the row equally */
+.otp-input {
+    flex: 1;
+    min-width: 0;          /* lets the boxes shrink on small screens */
+    height: 60px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text);
+    background-color: var(--bg);
+    border: 2px solid var(--dark);
+    border-radius: 8px;
+    outline: 2px solid transparent;
+    outline-offset: 0px;
+    caret-color: transparent;   /* hide the blinking cursor, the highlight is enough */
+    transition: all 0.2s ease;
+}
+
+/* the box you're currently on */
+.otp-input:focus {
+    outline-color: var(--dark);
+    outline-offset: 4px;
+    transform: translateY(-3px);
+}
+
+/* a box that already has a digit */
+.otp-input.filled {
+    background-color: var(--dark);
+    color: var(--bg);
+}
+
+/* shake when the code is incomplete or wrong */
+.otp-row.shake {
+    animation: otp-shake 0.35s ease;
+}
+
+@keyframes otp-shake {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-6px); }
+    75%      { transform: translateX(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .otp-row.shake { animation: none; }
+    .otp-input { transition: none; }
+}
