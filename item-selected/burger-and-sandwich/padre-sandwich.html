@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!-- Language: English -->
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100../..900;1,100../..900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100../..900;1,100../..900&display=swap"
+        rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../../assets/iconography/pcr-logo-icon.png">
+    <title>Padre's Special Sandwich (Selection)</title>
+
+    <link rel="stylesheet" href="../../pcr.css">
+
+    <script src="../../js/placeholder-images.js"></script>
+    <script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script>
+</head>
+
+<body>
+    <header>
+        <section class="upper-header">
+            <img src="../../assets/iconography/logo.png" alt="Logo" class="logo">
+            <p class="brand">Padre Coffee Roasters</p>
+            <nav class="header-nav">
+                <a href="../../index.html" class="nav-link">Home</a>
+                <a href="../../menu.html" class="nav-link">Menu</a>
+                <a href="../../cart.html" class="nav-link">Cart</a>
+                <a href="../../order-list.html" class="nav-link">Orders</a>
+                <a href="../../about.html" class="nav-link">About</a>
+
+                <form action="../../login.html">
+                    <button class="btn-dark header-login">Log In</button>
+                </form>
+            </nav>
+        </section>
+    </header>
+    <div class="filler"></div>
+
+    <div class="col-2">
+        <div class="select-thumbnail">
+            <img src="../../assets/menu-thumbnails/menu-item-thumbnails/burger-and-sandwich/padre-sandwich.jpeg" alt="Selected Item Image"
+                class="splash-img">
+        </div>
+
+        <div class="select-panel">
+                        <h1 class="selected-item-name">Padre's Special Sandwich</h1>
+            <p class="selected-item-description">
+                Toasted sourdough or baguette layered with flaky salmon, fresh basil, and sweet cherry tomatoes,
+                finished with a drizzle of our signature sauce. Crisp, herbaceous, and savory with a bright, clean
+                finish.
+            </p>
+            <br>
+
+            <div class="choices">
+                <div class="choice-header">
+                    <p class="choice-name">Bread</p>
+                    <dotlottie-wc class="info-icon" src="../../assets/animations/information-button-thin.lottie"
+                        stateMachineId="flow_8"></dotlottie-wc>
+                </div>
+                <div class="col-adapt">
+                    <button class="choice active">Sourdough</button>
+                    <button class="choice">Baguette</button>
+                </div>
+                <div class="info-text">
+                    <div class="info-inner">
+                        <p class="subtext">
+                            <span class="bold">Sourdough:</span> Tangy, chewy crumb with a sturdy crust; holds up
+                            well to the salmon and sauce.
+                        </p>
+                        <p class="subtext">
+                            <span class="bold">Baguette:</span> Crisp crust with a lighter, airier interior; a
+                            cleaner, more delicate bite.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="choices">
+                <div class="choice-header">
+                    <p class="choice-name">Toast Level</p>
+                    <dotlottie-wc class="info-icon" src="../../assets/animations/information-button-thin.lottie"
+                        stateMachineId="flow_8"></dotlottie-wc>
+                </div>
+                <select class="dropdown" aria-label="Toast Level">
+                    <option>Light Toast</option>
+                    <option selected>Regular Toast</option>
+                    <option>Extra Crisp</option>
+                </select>
+                <div class="info-text">
+                    <div class="info-inner">
+                        <p class="subtext">
+                            <span class="bold">Light Toast:</span> Soft, barely golden; lets the bread's chew come
+                            through.
+                        </p>
+                        <p class="subtext">
+                            <span class="bold">Regular Toast:</span> Golden and crisp on the outside, still tender
+                            inside.
+                        </p>
+                        <p class="subtext">
+                            <span class="bold">Extra Crisp:</span> Deep golden and crunchy all the way through; best
+                            if you want the sandwich to hold its crunch against the sauce.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="choices">
+                <div class="choice-header">
+                    <p class="choice-name">Salmon</p>
+                    <dotlottie-wc class="info-icon" src="../../assets/animations/information-button-thin.lottie"
+                        stateMachineId="flow_8"></dotlottie-wc>
+                </div>
+                <div class="col-adapt">
+                    <button class="choice active">Regular</button>
+                    <button class="choice">Extra</button>
+                </div>
+                <div class="info-text">
+                    <div class="info-inner">
+                        <p class="subtext">
+                            Flaky salmon layered through the sandwich. Go <span class="bold">Extra</span> for a heavier
+                            salmon portion.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="choices">
+                <p class="choice-name">Fresh Basil</p>
+                <div class="col-adapt">
+                    <button class="choice active">Regular</button>
+                    <button class="choice">Extra</button>
+                </div>
+            </div>
+
+            <div class="choices">
+                <p class="choice-name">Cherry Tomatoes</p>
+                <div class="col-adapt">
+                    <button class="choice active">Regular</button>
+                    <button class="choice">Extra</button>
+                </div>
+            </div>
+
+            <div class="choices">
+                <p class="choice-name">Signature Sauce</p>
+                <div class="col-adapt">
+                    <button class="choice">Light</button>
+                    <button class="choice active">Regular</button>
+                    <button class="choice">Extra</button>
+                    <button class="choice">On the Side</button>
+                </div>
+                <p class="subtext"></p>
+            </div>
+
+            <div class="final-choices col-1-2">
+                <div class="quantifier col-adapt">
+                    <button class="quantity-btn" data-step="-1">-</button>
+                    <p class="quantity-value">1</p>
+                    <button class="quantity-btn" data-step="1">+</button>
+                </div>
+
+                <form action="../../menu.html">
+                    <button class="btn-dark maxwidth add-to-cart" data-price="350">ADD TO CART [₱350]</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/info-subtext.js"></script>
+    <script src="../../js/choices.js"></script>
+    <script src="../../js/dropdown.js"></script>
+    <script src="../../js/quantifier.js"></script>
+    <script src="../../js/option-locks.js"></script>
+</body>
+
+</html>

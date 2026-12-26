@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- Language: English -->
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100../..900;1,100../..900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100../..900;1,100../..900&display=swap"
+        rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../../assets/iconography/pcr-logo-icon.png">
+    <title>American Breakfast (Selection)</title>
+
+    <link rel="stylesheet" href="../../pcr.css">
+
+    <script src="../../js/placeholder-images.js"></script>
+    <script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script>
+</head>
+
+<body>
+    <header>
+        <section class="upper-header">
+            <img src="../../assets/iconography/logo.png" alt="Logo" class="logo">
+            <p class="brand">Padre Coffee Roasters</p>
+            <nav class="header-nav">
+                <a href="../../index.html" class="nav-link">Home</a>
+                <a href="../../menu.html" class="nav-link">Menu</a>
+                <a href="../../cart.html" class="nav-link">Cart</a>
+                <a href="../../order-list.html" class="nav-link">Orders</a>
+                <a href="../../about.html" class="nav-link">About</a>
+
+                <form action="../../login.html">
+                    <button class="btn-dark header-login">Log In</button>
+                </form>
+            </nav>
+        </section>
+    </header>
+    <div class="filler"></div>
+
+    <div class="col-2">
+        <div class="select-thumbnail">
+            <img src="../../assets/menu-thumbnails/menu-item-thumbnails/western-style-breakfast/american-breakfast.jpeg"
+                alt="Selected Item Image" class="splash-img">
+        </div>
+
+        <div class="select-panel">
+            <h1 class="selected-item-name">American Breakfast</h1>
+            <p class="selected-item-description">
+                A stack of fluffy pancakes or a crisp waffle served with your choice of smoky bacon or pan-fried
+                sausage and eggs cooked your way; scrambled or sunny-side up. Finished with butter and warm syrup,
+                it's a classic American breakfast: sweet, savory, and satisfying.
+            </p>
+            <br>
+
+            <div class="choices">
+                <p class="choice-name">Base</p>
+                <div class="col-adapt">
+                    <button class="choice active">Pancake</button>
+                    <button class="choice">Waffle</button>
+                </div>
+                <p class="subtext"></p>
+            </div>
+
+            <div class="choices">
+                <p class="choice-name">Syrup</p>
+                <select class="dropdown" aria-label="Syrup">
+                    <option>None</option>
+                    <option>Light</option>
+                    <option selected>Regular</option>
+                    <option>Extra</option>
+                </select>
+            </div>
+
+            <div class="choices">
+                <p class="choice-name">Butter</p>
+                <div class="col-adapt">
+                    <button class="choice active">None</button>
+                    <button class="choice">Regular</button>
+                    <button class="choice">Extra</button>
+                </div>
+                <p class="subtext"></p>
+            </div>
+
+            <div class="choices">
+                <p class="choice-name">Protein</p>
+                <div class="col-adapt">
+                    <button class="choice active">Bacon</button>
+                    <button class="choice">Sausage</button>
+                </div>
+                <p class="subtext"></p>
+            </div>
+
+            <div class="choices">
+                <p class="choice-name">Protein Portion</p>
+                <div class="col-adapt">
+                    <button class="choice active">Regular</button>
+                    <button class="choice">Extra</button>
+                </div>
+            </div>
+
+            <div class="choices">
+                <p class="choice-name">Eggs</p>
+                <div class="col-adapt">
+                    <button class="choice active">Scrambled</button>
+                    <button class="choice">Sunny-Side Up</button>
+                </div>
+                <p class="subtext"></p>
+            </div>
+
+            <div class="choices">
+                <div class="choice-header">
+                    <p class="choice-name">Yolk</p>
+                    <dotlottie-wc class="info-icon" src="../../assets/animations/information-button-thin.lottie"
+                        stateMachineId="flow_8"></dotlottie-wc>
+                </div>
+                <select class="dropdown" aria-label="Yolk">
+                    <option selected>Runny</option>
+                    <option>Jammy</option>
+                    <option>Fully Set</option>
+                </select>
+                <div class="info-text">
+                    <div class="info-inner">
+                        <p class="subtext">
+                            <span class="bold">Runny:</span> Soft, loose yolk; classic for sunny-side up.
+                        </p>
+                        <p class="subtext">
+                            <span class="bold">Jammy:</span> Thick, custardy center; a good middle ground for
+                            scrambled.
+                        </p>
+                        <p class="subtext">
+                            <span class="bold">Fully Set:</span> Firm, fully cooked through.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="final-choices col-1-2">
+                <div class="quantifier col-adapt">
+                    <button class="quantity-btn" data-step="-1">-</button>
+                    <p class="quantity-value">1</p>
+                    <button class="quantity-btn" data-step="1">+</button>
+                </div>
+
+                <form action="../../menu.html">
+                    <button class="btn-dark maxwidth add-to-cart" data-price="320">ADD TO CART [₱320]</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/info-subtext.js"></script>
+    <script src="../../js/choices.js"></script>
+    <script src="../../js/dropdown.js"></script>
+    <script src="../../js/quantifier.js"></script>
+    <script src="../../js/option-locks.js"></script>
+</body>
+
+</html>

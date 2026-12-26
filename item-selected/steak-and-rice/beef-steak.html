@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- Language: English -->
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100../..900;1,100../..900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100../..900;1,100../..900&display=swap"
+        rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../../assets/iconography/pcr-logo-icon.png">
+    <title>Beef Steak (Selection)</title>
+
+    <link rel="stylesheet" href="../../pcr.css">
+
+    <script src="../../js/placeholder-images.js"></script>
+    <script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script>
+</head>
+
+<body>
+    <header>
+        <section class="upper-header">
+            <img src="../../assets/iconography/logo.png" alt="Logo" class="logo">
+            <p class="brand">Padre Coffee Roasters</p>
+            <nav class="header-nav">
+                <a href="../../index.html" class="nav-link">Home</a>
+                <a href="../../menu.html" class="nav-link">Menu</a>
+                <a href="../../cart.html" class="nav-link">Cart</a>
+                <a href="../../order-list.html" class="nav-link">Orders</a>
+                <a href="../../about.html" class="nav-link">About</a>
+
+                <form action="../../login.html">
+                    <button class="btn-dark header-login">Log In</button>
+                </form>
+            </nav>
+        </section>
+    </header>
+    <div class="filler"></div>
+
+    <div class="col-2">
+        <div class="select-thumbnail">
+            <img src="../../assets/menu-thumbnails/menu-item-thumbnails/steak-and-rice/beef-steak.jpg"
+                alt="Selected Item Image" class="splash-img">
+        </div>
+
+        <div class="select-panel">
+            <h1 class="selected-item-name">Beef Steak</h1>
+            <p class="selected-item-description">
+                A grilled beef steak cooked to your preferred doneness, served with tender green beans, blistered
+                tomatoes, and your choice of creamy mashed potatoes or nutty adlai rice. Hearty, savory, and
+                satisfying with a clean grilled finish.
+            </p>
+            <br>
+
+            <div class="choices">
+                <div class="choice-header">
+                    <p class="choice-name">Doneness</p>
+                    <dotlottie-wc class="info-icon" src="../../assets/animations/information-button-thin.lottie"
+                        stateMachineId="flow_8"></dotlottie-wc>
+                </div>
+                <select class="dropdown" aria-label="Doneness">
+                    <option>Rare</option>
+                    <option selected>Medium Rare</option>
+                    <option>Medium</option>
+                    <option>Medium Well</option>
+                    <option>Well Done</option>
+                </select>
+                <div class="info-text">
+                    <div class="info-inner">
+                        <p class="subtext">
+                            <span class="bold">Rare:</span> Cool red center, softest texture.
+                        </p>
+                        <p class="subtext">
+                            <span class="bold">Medium Rare:</span> Warm red center ; our recommended default for
+                            flavor and tenderness.
+                        </p>
+                        <p class="subtext">
+                            <span class="bold">Medium:</span> Hot pink center, firmer bite.
+                        </p>
+                        <p class="subtext">
+                            <span class="bold">Medium Well:</span> Slight pink center, mostly firm.
+                        </p>
+                        <p class="subtext">
+                            <span class="bold">Well Done:</span> No pink, fully cooked through.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="choices">
+                <div class="choice-header">
+                    <p class="choice-name">Side</p>
+                    <dotlottie-wc class="info-icon" src="../../assets/animations/information-button-thin.lottie"
+                        stateMachineId="flow_8"></dotlottie-wc>
+                </div>
+                <div class="col-adapt">
+                    <button class="choice active">Mashed Potatoes</button>
+                    <button class="choice">Adlai Rice</button>
+                </div>
+                <div class="info-text">
+                    <div class="info-inner">
+                        <p class="subtext">
+                            <span class="bold">Mashed Potatoes:</span> Buttery and creamy ; the classic pairing for
+                            steak.
+                        </p>
+                        <p class="subtext">
+                            <span class="bold">Adlai Rice:</span> Nutty, chewy heirloom grain ; a lighter, locally
+                            grown alternative.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="choices">
+                <p class="choice-name">Sauce</p>
+                <select class="dropdown" aria-label="Sauce">
+                    <option selected>None</option>
+                    <option>Gravy</option>
+                    <option>Mushroom</option>
+                    <option>Black Pepper</option>
+                </select>
+            </div>
+
+            <div class="choices">
+                <p class="choice-name">Vegetables</p>
+                <div class="col-adapt">
+                    <button class="choice active">Regular</button>
+                    <button class="choice">Extra</button>
+                </div>
+            </div>
+
+            <div class="final-choices col-1-2">
+                <div class="quantifier col-adapt">
+                    <button class="quantity-btn" data-step="-1">-</button>
+                    <p class="quantity-value">1</p>
+                    <button class="quantity-btn" data-step="1">+</button>
+                </div>
+
+                <form action="../../menu.html">
+                    <button class="btn-dark maxwidth add-to-cart" data-price="465">ADD TO CART [₱465]</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/info-subtext.js"></script>
+    <script src="../../js/choices.js"></script>
+    <script src="../../js/dropdown.js"></script>
+    <script src="../../js/quantifier.js"></script>
+    <script src="../../js/option-locks.js"></script>
+</body>
+
+</html>
