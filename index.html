@@ -7,12 +7,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="./assets/iconography/pcr-logo-icon.png">
-    <title>Index</title>
+    <title>Homepage</title>
 
     <link rel="stylesheet" href="./pcr.css">
 
@@ -53,10 +54,15 @@
 
     <main>
         <div class="filler"></div>
+
         <section class="hero">
-            <section class="left-hero">
+            <div class="herobg">
+                <img src="./assets/splash-images/splash.jpg" alt="Splash Image" class="splash-img">
+            </div>
+
+            <section class="herotext left-hero">
                 <h1 class="hero-header">Tara, kape tayo!</h1>
-                <p class="subtext">Drink and Chill.</p>
+                <p class="subtext">⏱ Available from 7:00 AM to 7:00 PM.</p>
 
                 <!-- <p class="chooseordertype">Choose Order Type</p>
 
@@ -69,97 +75,112 @@
                 </section> -->
             </section>
 
-            <section class="right-hero">
+            <!-- <section class="right-hero">
                 <div class="splash-container">
                     <img src="./assets/splash-images/splash.jpg" alt="Splash Image" class="splash-img">
                 </div>
-            </section>
+            </section> -->
         </section>
 
         <br>
 
         <section class="menu-preview">
-            <h2 class="menu-header">Menu</h2>
+            <h2 class="menu-header">Menu Categories</h2>
             <section class="menu-track-container">
-                <div id="menu-track" data-mouse-down-at="0" data-prev-percentage="0">
-                    <div class="menu-track-item">
+                <div id="menu-track">
+                    <a class="menu-track-item" href="./menu.html#coffee">
                         <div class="category-img-container">
                             <img src="./assets/menu-thumbnails/menu-category-thumbnails/coffee.jpg" alt="Coffee"
                                 class="category-img">
                         </div>
                         <p class="category-name">Coffee</p>
-                    </div>
+                    </a>
 
-                    <div class="menu-track-item">
+                    <a class="menu-track-item" href="./menu.html#iced-coffee">
                         <div class="category-img-container">
                             <img src="./assets/menu-thumbnails/menu-category-thumbnails/iced-coffee.jpeg"
                                 alt="Iced Coffee" class="category-img">
                         </div>
                         <p class="category-name">Iced Coffee</p>
-                    </div>
+                    </a>
 
-                    <div class="menu-track-item">
+                    <a class="menu-track-item" href="./menu.html#non-coffee">
                         <div class="category-img-container">
-                            <img src="./assets/menu-thumbnails/menu-category-thumbnails/non-coffee.jpeg"
+                            <img src="./assets/menu-thumbnails/menu-category-thumbnails/non-coffee.jpg"
                                 alt="Non-Coffee" class="category-img">
                         </div>
                         <p class="category-name">Non-Coffee</p>
-                    </div>
+                    </a>
 
-                    <div class="menu-track-item">
+                    <a class="menu-track-item" href="./menu.html#smoothies-and-cold-pressed-juice">
                         <div class="category-img-container">
-                            <img src="./assets/menu-thumbnails/menu-category-thumbnails/smoothies-and-cold-pressed-juice.jpg"
+                            <img src="./assets/menu-thumbnails/menu-category-thumbnails/smoothies.jpeg"
                                 alt="Smoothies and Cold Pressed Juice" class="category-img">
                         </div>
                         <p class="category-name">Smoothies and Cold Pressed Juice</p>
-                    </div>
+                    </a>
 
-                    <div class="menu-track-item">
+                    <a class="menu-track-item" href="./menu.html#pasta">
                         <div class="category-img-container">
-                            <img src="./assets/menu-thumbnails/menu-category-thumbnails/pasta.jpg" alt="Pasta"
+                            <img src="./assets/menu-thumbnails/menu-category-thumbnails/pasta.jpeg" alt="Pasta"
                                 class="category-img">
                         </div>
                         <p class="category-name">Pasta</p>
-                    </div>
+                    </a>
 
-                    <div class="menu-track-item">
+                    <a class="menu-track-item" href="./menu.html#steak-and-rice">
                         <div class="category-img-container">
-                            <img src="./assets/menu-thumbnails/menu-category-thumbnails/steak-and-rice.jpeg"
+                            <img src="./assets/menu-thumbnails/menu-category-thumbnails/steak-and-rice.jpg"
                                 alt="Steak & Rice" class="category-img">
                         </div>
                         <p class="category-name">Steak & Rice</p>
-                    </div>
+                    </a>
 
-                    <div class="menu-track-item">
+                    <a class="menu-track-item" href="./menu.html#all-day-breakfast">
                         <div class="category-img-container">
                             <img src="./assets/menu-thumbnails/menu-category-thumbnails/all-day-breakfast.jpeg"
                                 alt="All-Day Breakfast" class="category-img">
                         </div>
                         <p class="category-name">All-Day Breakfast</p>
-                    </div>
+                    </a>
 
-                    <div class="menu-track-item">
+                    <a class="menu-track-item" href="./menu.html#western-style-breakfast">
                         <div class="category-img-container">
-                            <img src="./assets/menu-thumbnails/menu-category-thumbnails/western-style-breakfast.webp"
+                            <img src="./assets/menu-thumbnails/menu-category-thumbnails/western-style-breakfast.jpeg"
                                 alt="Western Style Breakfast" class="category-img">
                         </div>
                         <p class="category-name">Western Style Breakfast</p>
-                    </div>
+                    </a>
 
-                    <div class="menu-track-item">
+                    <a class="menu-track-item" href="./menu.html#burger-and-sandwich">
                         <div class="category-img-container">
                             <img src="./assets/menu-thumbnails/menu-category-thumbnails/burger-and-sandwich.jpeg"
                                 alt="Burger and Sandwich" class="category-img">
                         </div>
                         <p class="category-name">Burger and Sandwich</p>
-                    </div>
+                    </a>
                 </div>
+
+                <button class="track-arrow track-prev" type="button" aria-label="Previous category">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+                <button class="track-arrow track-next" type="button" aria-label="Next category">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
             </section>
 
         </section>
     </main>
 
     <script src="./js/track.js"></script>
+    <script src="./js/parallax-homeherobg.js"></script>
+    <script src="./js/hero-splash-text.js"></script>
 
 </body>
 
