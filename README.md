@@ -1,10 +1,11 @@
 # Padre-Coffee-Roasters-Website
 A college project for HCI2, members are: John Rey-LLoyd Y. Almorfe, Calixto S. Oribiana III, and Carl Nikko B. Conde.
 
-***
+
 
 I SPENT MOST OF MY FREE TIME FOR THE PAST COUPLE MONTHS JUST FOR THIS PROJECT :sob::sob::sob:
 -- calix
+
 
 # ERRORS:
 - The tip line in the scripts and the `checkout.html` and `order.html` doesn't sync with the cart page input
@@ -16,7 +17,6 @@ I SPENT MOST OF MY FREE TIME FOR THE PAST COUPLE MONTHS JUST FOR THIS PROJECT :s
 - stylesheet is ~~messy~~ fine
 - the default empty placeholder of `cart.html` might need some refurbishing
 
-***
 
 # AI TRANSPARENCY
 
