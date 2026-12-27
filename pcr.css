@@ -2580,3 +2580,67 @@ button.active {
         translate: 0 10px;
     }
 }
+
+
+/* CHECKOUT-ORDERLIST OVERHAUL */
+
+.form-input.invalid {
+    border-color: red;
+}
+
+.status-note {
+    margin-top: 25px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.order-info {
+    width: min(420px, 90%);
+    margin-top: 30px;
+    padding: 10px 20px;
+    border: 2px solid var(--dark);
+    border-radius: 10px;
+}
+
+.order-info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--mute);
+    font-size: 0.8rem;
+}
+
+.order-info-row:last-child {
+    border-bottom: none;
+}
+
+.order-info-label {
+    color: var(--mutetext);
+    font-weight: 500;
+}
+
+.order-info-value {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.order-missing {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 60px 50px;
+}
+
+.order-missing[hidden] {
+    display: none;
+}
+
+.order-link {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* su mga alaba a itemlist, nagapundo sa "..." imbis magpulupot */
+    white-space: nowrap;
+}

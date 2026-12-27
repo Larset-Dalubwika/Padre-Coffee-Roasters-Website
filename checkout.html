@@ -43,6 +43,14 @@
         <section class="checkout-panel">
             <h1>Checkout</h1>
 
+            <div id="checkout-empty" class="cart-empty" hidden>
+                <p class="cart-empty-title">Your cart is empty!</p>
+                <p class="subtext">Add something from the menu before checking out.</p>
+                <a class="hide-decorations" href="./menu.html">
+                    <button class="btn-dark" type="button">Browse the Menu</button>
+                </a>
+            </div>
+
             <br>
             <hr>
 
@@ -50,17 +58,42 @@
 
             <div class="form-container margin-down">
                 <p class="form-label">Name</p>
-                <input type="text" placeholder="Enter your name (autofilled when logged in)" class="form-input">
+                <input
+                    type="text"
+                    id="field-name"
+                    placeholder="Enter your name (autofilled when logged in)"
+                    class="form-input"
+                    autocomplete="name"
+                    aria-label="Name"
+                >
+                <p class="err" id="err-name"></p>
             </div>
 
             <div class="form-container margin-down">
                 <p class="form-label">Email</p>
-                <input type="text" placeholder="Enter your email (autofilled when logged in)" class="form-input">
+                <input
+                    type="email"
+                    id="field-email"
+                    placeholder="Enter your email (autofilled when logged in)"
+                    class="form-input"
+                    autocomplete="email"
+                    aria-label="Email"
+                >
+                <p class="err" id="err-email"></p>
             </div>
 
             <div class="form-container">
                 <p class="form-label">Phone Number</p>
-                <input type="text" placeholder="Enter your phone number (autofilled when logged in)" class="form-input">
+                <input 
+                    type="tel"
+                    id="field-phone"
+                    placeholder="Enter your phone number (autofilled when logged in)"
+                    class="form-input"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    aria-label="Phone number"
+                >
+                <p class="err" id="err-phone"></p>
             </div>
 
             <br>
@@ -70,12 +103,30 @@
                 <h2 class="form-title">Pickup or Delivery Details</h2>
                 <p class="form-label">Delivery Options</p>
                 <div class="col-2 delivery-option-container">
-                    <button class="delivery-option-btn active">Delivery</button>
-                    <button class="delivery-option-btn">Pickup</button>
+                    <button 
+                        type="button"
+                        class="delivery-option-btn active"
+                        data-fulfillment="Delivery"
+                    >Delivery
+                    </button>
+
+                    <button 
+                        type="button"
+                        class="delivery-option-btn"
+                        data-fulfillment="Pickup"
+                    >Pickup
+                    </button>
                 </div>
 
-                <p class="form-label">Pickup Location</p>
-                <input type="text" placeholder="Enter the pickup location" class="form-input">
+                <p class="form-label" id="dest-label">Delivery Address</p>
+                <input
+                    type="text"
+                    id="field-dest"
+                    placeholder="Enter the delivery address"
+                    class="form-input"
+                    aria-labelledby="dest-label"
+                >
+                <p class="err" id="err-dest"></p>
                 <!-- <input type="text" placeholder="Enter the delivery address" class="form-input"> -->
             </div>
             
@@ -86,27 +137,63 @@
                 <h2 class="form-title">Payment</h2>
                 <p class="form-label">Payment Options</p>
                 <div class="col-2 payment-option-container">
-                    <button class="payment-option-btn active">Card</button>
-                    <button class="payment-option-btn">Other Option</button>
+                    <button 
+                        type="button"
+                        class="payment-option-btn active"
+                        data-method="Card"
+                    >Card
+                    </button>
+                    <button 
+                        type="button"
+                        class="payment-option-btn"
+                        data-method="Cash"
+                    >Cash
+                    </button>
                 </div>
 
-                <p class="form-label">Card Number</p>
-                <input type="text" placeholder="Enter card number" class="form-input">
-
+                <div class="card-fields">
+                    <p class="form-label">Card Number</p>
+                    <input 
+                        type="text"
+                        id="field-card"
+                        placeholder="Enter card number"
+                        class="form-input"
+                        inputmode="numeric"
+                        autocomplete="cc-number"
+                        aria-label="Card number"
+                    >
+                    <p class="err" id="err-card"></p>
+                </div>
+                <p class="subtext" id="payment-hint" hidden></p>
+                
                 <br>
 
                 <p class="form-label">Tip</p>
                 <div class="col-4 tip-option-container">
-                    <button class="tip-option-btn active">None</button>
-                    <button class="tip-option-btn">10%</button>
-                    <button class="tip-option-btn">15%</button>
-                    <button class="tip-option-btn">Custom</button>
+                    <button type="button" class="tip-option-btn active" data-tip="0">None</button>
+                    <button type="button" class="tip-option-btn" data-tip="10">10%</button>
+                    <button type="button" class="tip-option-btn" data-tip="15">15%</button>
+                    <button type="button" class="tip-option-btn" data-tip="custom">Custom</button>
+                </div>
+
+                <div id="tip-custom-box" hidden>
+                    <p class="form-label">Custom tip (₱)</p>
+                    <input
+                        type="number"
+                        id="field-tip"
+                        placeholder="Enter the tip amount in PHP"
+                        class="form-input"
+                        min="0"
+                        step="1"
+                        inputmode="numeric"
+                        aria-label="Custom tip in Philippine pesos"
+                    >
+                    <p class="err" id="err-tip"></p>
                 </div>
             </div>
 
             <!-- <br> -->
             <hr>
-
 
         </section>
 
@@ -115,71 +202,59 @@
                 <h1 class="receipt-header">Order Summary</h1>
                 <br>
 
-                <div class="receipt-item-line">
-                    <div class="item-linelabel">Food Item Name</div>
-                    <p class="item-lineprice">₱167</p>
-                </div>
-
-                <div class="receipt-item-line">
-                    <div class="item-linelabel">Food Item Name</div>
-                    <p class="item-lineprice">₱167</p>
-                </div>
-
-                <div class="receipt-item-line">
-                    <div class="item-linelabel">Food Item Name</div>
-                    <p class="item-lineprice">₱167</p>
-                </div>
-
-                <div class="receipt-item-line">
-                    <div class="item-linelabel">Food Item Name</div>
-                    <p class="item-lineprice">₱167</p>
-                </div>
-
-                <div class="receipt-item-line">
-                    <div class="item-linelabel">Food Item Name</div>
-                    <p class="item-lineprice">₱167</p>
-                </div>
-
-
-
-                <!-- <div class="receipt-item-line">
-                    <div class="item-linelabel">Food Item Name (5)</div>
-                    <p class="item-lineprice">₱835</p>
-                </div> -->
+                <!-- Əsad a línya káda bətang san cart, ipapalis nu checkout.js -->
+                <div id="receipt-items"></div>
 
                 <div class="receipt-line">
                     <div class="linelabel">Subtotal</div>
-                    <p class="lineprice">₱835</p>
+                    <p class="lineprice" id="receipt-subtotal">₱0</p>
                 </div>
 
                 <div class="receipt-line">
-                    <div class="linelabel">Discount</div>
-                    <p class="lineprice">-₱0</p>
+                    <div class="linelabel" id="receipt-discount-label">Discount</div>
+                    <p class="lineprice" id="receipt-discount">-₱0</p>
+                </div>
+
+                <div class="receipt-line">
+                    <div class="linelabel" id="receipt-tip-label">Tip</div>
+                    <p class="lineprice" id="receipt-discount">₱0</p>
                 </div>
 
                 <div class="receipt-line totalline">
                     <div class="totallabel">TOTAL</div>
-                    <p class="totalprice">₱835</p>
+                    <p class="totalprice" id="receipt-total">₱0</p>
                 </div>
+
+                <p class="err" id="err-order" role="alert"></p>
 
                 <div class="receipt-action flex-col">
                     <div class="promocode-label">Promo Code</div>
                     <div class="flex-row center-v">
-                        <input type="text" placeholder="Enter promo code..." class="form-input">
-                        <button class="apply-code-btn">Apply</button>
+                        <input
+                            type="text"
+                            id="promo-input"
+                            placeholder="Enter promo code..."
+                            class="form-input"
+                            autocomplete="off"
+                            autocapitalize="characters"
+                            spellcheck="false"
+                        >
+                        <button type="button" id="promo-btn" class="apply-code-btn">Apply</button>
                     </div>
-                    <p class="err">Message here if code is invalid</p>
+                    <p class="err" id="promo-msg" role="status"></p>
                 </div>
             </div>
 
-            <form action="./order.html">
-                <button class="receipt-confirm-btn">PLACE ORDER</button>
+            <form id="order-form" action="./order.html">
+                <button class="receipt-confirm-btn" id="place-order-btn">PLACE ORDER</button>
             </form>
-            
         </div>
     </div>
 
-    <script src="./js/options.js"></script>
+    <!-- <script src="./js/options.js"></script> -->
+     <script src="./js/cart-store.js"></script>
+     <script src="./js/orders-store.js"></script>
+     <script src="./js/checkout.js"></script>
 </body>
 
 </html>

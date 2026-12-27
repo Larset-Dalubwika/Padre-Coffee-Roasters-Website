@@ -40,102 +40,95 @@
     <div class="filler"></div>
 
     <div class="col-1-2">
-        <div class="order-aside">
+        <div class="order-aside" id="order-view">
             <div class="order-head">
-                <h1>Order Confirmed</h1>
-                <p class="subtext">Order #0001 - confirmation sent via email or SMS.</p>
+                <h1 id="order-title">Order</h1>
+                <p class="subtext" id="order-subtitle"></p>
             </div>
 
             <div class="summary-container">
                 <div class="receipt">
-                    <div class="receipt-item-line">
-                        <div class="item-linelabel">Food Item Name</div>
-                        <p class="item-lineprice">₱167</p>
-                    </div>
+                    <h1 class="receipt-header">Order Summary</h1>
+                    <br>
 
-                    <div class="receipt-item-line">
-                        <div class="item-linelabel">Food Item Name</div>
-                        <p class="item-lineprice">₱167</p>
-                    </div>
-
-                    <div class="receipt-item-line">
-                        <div class="item-linelabel">Food Item Name</div>
-                        <p class="item-lineprice">₱167</p>
-                    </div>
-
-                    <div class="receipt-item-line">
-                        <div class="item-linelabel">Food Item Name</div>
-                        <p class="item-lineprice">₱167</p>
-                    </div>
-
-                    <div class="receipt-item-line">
-                        <div class="item-linelabel">Food Item Name</div>
-                        <p class="item-lineprice">₱167</p>
-                    </div>
-
-
-
-                    <!-- <div class="receipt-item-line">
-                    <div class="item-linelabel">Food Item Name (5)</div>
-                    <p class="item-lineprice">₱835</p>
-                </div> -->
+                    <!-- Əsad a línya káda bətang san cart, ipapalis nu checkout.js -->
+                    <div id="receipt-items"></div>
 
                     <div class="receipt-line">
                         <div class="linelabel">Subtotal</div>
-                        <p class="lineprice">₱835</p>
+                        <p class="lineprice" id="receipt-subtotal">₱0</p>
                     </div>
 
                     <div class="receipt-line">
-                        <div class="linelabel">Discount</div>
-                        <p class="lineprice">-₱0</p>
+                        <div class="linelabel" id="receipt-discount-label">Discount</div>
+                        <p class="lineprice" id="receipt-discount">-₱0</p>
+                    </div>
+
+                    <div class="receipt-line">
+                        <div class="linelabel" id="receipt-tip-label">Tip</div>
+                        <p class="lineprice" id="receipt-discount">₱0</p>
                     </div>
 
                     <div class="receipt-line totalline">
                         <div class="totallabel">TOTAL</div>
-                        <p class="totalprice">₱835</p>
+                        <p class="totalprice" id="receipt-total">₱0</p>
                     </div>
                 </div>
             </div>
 
-            <form action="./checkout.html">
-                <button class="receipt-confirm-btn">Reorder</button>
-            </form>
-            
+            <button class="receipt-confirm-btn" id="reorder-btn">
+                Reorder
+            </button>
         </div>
 
-        <div class="center-all order-status flex-col">
+        
+
+        <div class="center-all order-status flex-col" id="order-satus-panel">
             <h2>Order Status</h2>
             <div class="flex-row status-container-container center-v">
-                <div class="flex-col center-v status-container done">
+                <div class="flex-col center-v status-container" data-step="0">
                     <div class="stat-circle">1</div>
                     <div class="stat-label">Received</div>
                 </div>
 
                 <div class="stat-circle-connector"></div>
 
-                <div class="flex-col center-v status-container active">
+                <div class="flex-col center-v status-container" data-step="1">
                     <div class="stat-circle">2</div>
                     <div class="stat-label">Preparing</div>
                 </div>
 
                 <div class="stat-circle-connector"></div>
 
-                <div class="flex-col center-v status-container">
+                <div class="flex-col center-v status-container" data-step="2">
                     <div class="stat-circle">3</div>
                     <div class="stat-label">Ready</div>
                 </div>
 
                 <div class="stat-circle-connector"></div>
 
-                <div class="flex-col center-v status-container">
+                <div class="flex-col center-v status-container" data-step="3">
                     <div class="stat-circle">4</div>
                     <div class="stat-label">Completed</div>
                 </div>
-
-                
             </div>
+
+            <p class="subtext status-note" id="status-note"></p>
+            <div class="order-info" id="order-info"></div>
+        </div>
+
+        <div class="order-missing" id="order-missing" hidden>
+            <h1>Order not found</h1>
+            <p class="subtext">We couldn't find that order. It may have been placed on another device!</p>
+            <a href="./order-list.html" class="hide-decorations">
+                <button class="btn-dark" type="button">See your orders</button>
+            </a>
         </div>
     </div>
+
+    <script src="./js/cart-store.js"></script>
+    <script src="./js/orders-store.js"></script>
+    <script src="./js/order.js"></script>
 </body>
 
 </html>
