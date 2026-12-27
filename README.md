@@ -20,5 +20,5 @@ I SPENT MOST OF MY FREE TIME FOR THE PAST COUPLE MONTHS JUST FOR THIS PROJECT :s
 
 # AI TRANSPARENCY
 
-- All javascript files are entirely AI-generated (except `options.js`, but it's unused now anyways). The reason being that I can't find time to study it thoroughly, I only knew the basic stuff. These are generated with Claude Sonnet 5.5.
+- All javascript files are entirely AI-generated (except `options.js`, but it's unused now anyways). The reason being that I don't have enough time to study it thoroughly, I only knew the basic stuff from watching YouTube tutorials. These are generated with Claude Sonnet 5.5.
 - Major portions of pages within `./item-selected`, particularly the ones in the `pasta`, `steak-and-rice`, `all-day-breakfast`, `western-style-breakfast`, and `burger-and-sandwich` categories are AI-generated using DeepSeek-V4.1-Flash-1214. They are generated with thorough instructions and guidance to make sure that they fall in-line with the prior page formats. This is done to save time from doing repetitive work.
