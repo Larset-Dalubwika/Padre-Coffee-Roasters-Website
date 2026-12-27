@@ -1,177 +1,119 @@
-/* Padre Coffee Roasters - cart and checkout demonstration.
-   Cart data is stored in this browser with localStorage. This is not a live payment system. */
-const CART_KEY = 'pcrCart';
-const PROMO_KEY = 'pcrPromo';
-let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-let promoApplied = localStorage.getItem(PROMO_KEY) === 'PADRE10';
-let tipPercent = 0;
+/* order.js  (order.html only)
+   Shows one saved order: the receipt, the details, and a status tracker that moves on with time.
+   order.html?id=3          an order from the list
+   order.html?id=3&new=1    the same, right after checkout ("Order Confirmed") */
 
-const peso = amount => `₱${Number(amount).toFixed(2)}`;
-const saveCart = () => localStorage.setItem(CART_KEY, JSON.stringify(cart));
-const subtotal = () => cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-const discount = () => promoApplied ? subtotal() * 0.10 : 0;
-const tipAmount = () => Math.max(0, (subtotal() - discount()) * tipPercent / 100);
-const total = () => Math.max(0, subtotal() - discount()) + tipAmount();
+(() => {
+    const peso = PCRCart.peso;
+    const $ = (id) => document.getElementById(id);
 
-function renderCart() {
-    const list = document.getElementById('cart-items');
-    const empty = document.getElementById('empty-cart');
-    const hasItems = cart.length > 0;
-    list.innerHTML = '';
-    empty.hidden = hasItems;
-    list.hidden = !hasItems;
-    document.getElementById('checkout-button').disabled = !hasItems;
+    const make = (tag, className, text) => {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined) el.textContent = text;
+        return el;
+    };
 
-    cart.forEach((item, index) => {
-        const article = document.createElement('article');
-        article.className = 'cart-item-card';
-        const image = document.createElement('img');
-        image.src = item.image || './assets/iconography/logo.png';
-        image.alt = item.name;
-        image.onerror = () => { image.src = './assets/iconography/logo.png'; };
-        const details = document.createElement('div');
-        details.className = 'cart-item-details';
-        const title = document.createElement('h3'); title.textContent = item.name;
-        const customization = document.createElement('p'); customization.className = 'cart-customization'; customization.textContent = item.customization || 'Standard selection';
-        const unit = document.createElement('p'); unit.className = 'cart-unit-price'; unit.textContent = `${peso(item.price)} each`;
-        details.append(title, customization, unit);
-        const controls = document.createElement('div'); controls.className = 'cart-item-controls';
-        const quantity = document.createElement('div'); quantity.className = 'quantity-control';
-        const minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label', `Decrease ${item.name} quantity`);
-        const count = document.createElement('span'); count.textContent = item.quantity;
-        const plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+'; plus.setAttribute('aria-label', `Increase ${item.name} quantity`);
-        minus.addEventListener('click', () => changeQuantity(index, -1));
-        plus.addEventListener('click', () => changeQuantity(index, 1));
-        quantity.append(minus, count, plus);
-        const linePrice = document.createElement('strong'); linePrice.className = 'cart-line-price'; linePrice.textContent = peso(item.price * item.quantity);
-        const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'remove-item'; remove.textContent = 'Remove'; remove.addEventListener('click', () => { cart.splice(index, 1); saveCart(); renderAll(); });
-        controls.append(quantity, linePrice, remove);
-        article.append(image, details, controls); list.append(article);
+    const params = new URLSearchParams(window.location.search);
+    const justPlaced = params.get('new') === '1';
+
+    // no id in the address: show the most recent order
+    const order = params.get('id') ? PCROrders.get(params.get('id')) : PCROrders.all()[0];
+
+    if (!order) {
+        // style.display, because these elements have a display value in the CSS that the hidden attribute can't beat
+        $('order-view').style.display = 'none';
+        $('order-status-panel').style.display = 'none';
+        $('order-missing').hidden = false;
+        return;
+    }
+
+
+    /* ---------- heading ---------- */
+
+    if (justPlaced) {
+        $('order-title').textContent = 'Order Confirmed';
+        $('order-subtitle').textContent =
+            `Order #${order.number} - confirmation sent to ${order.customer.email || 'your email'}.`;
+        document.title = 'Order Confirmed';
+    } else {
+        $('order-title').textContent = `Order #${order.number}`;
+        $('order-subtitle').textContent =
+            `Placed on ${PCROrders.dateText(order.createdAt)} at ${PCROrders.timeText(order.createdAt)}.`;
+        document.title = `Order #${order.number}`;
+    }
+
+
+    /* ---------- receipt ---------- */
+
+    $('receipt-items').replaceChildren(...order.items.map(item => {
+        const line = make('div', 'receipt-item-line');
+        const label = item.quantity > 1 ? `${item.name} (${item.quantity})` : item.name;
+        line.append(
+            make('div', 'item-linelabel', label),
+            make('p', 'item-lineprice', peso(item.price * item.quantity))
+        );
+        return line;
+    }));
+
+    const t = order.totals;
+    $('receipt-subtotal').textContent = peso(t.subtotal);
+    $('receipt-discount-label').textContent = t.promoCode ? `Discount (${t.promoCode})` : 'Discount';
+    $('receipt-discount').textContent = '-' + peso(t.discount);
+    $('receipt-tip').textContent = peso(t.tip || 0);
+    $('receipt-tip-label').textContent = order.tip && /%$/.test(order.tip.label) ? `Tip (${order.tip.label})` : 'Tip';
+    $('receipt-tip-line').style.display = t.tip ? '' : 'none';      // no tip, no line
+    $('receipt-total').textContent = peso(t.total);
+
+    $('reorder-btn').addEventListener('click', () => {
+        PCROrders.reorder(order);
+        window.location.href = './cart.html';
     });
-    document.getElementById('subtotal').textContent = peso(subtotal());
-    document.getElementById('discount').textContent = `−${peso(discount())}`;
-    document.getElementById('cart-total').textContent = peso(subtotal() - discount());
-    document.getElementById('promo-message').textContent = promoApplied ? 'PADRE10 applied: 10% discount added.' : 'Use PADRE10 for a sample 10% discount.';
-    document.getElementById('promo-message').classList.toggle('success-message', promoApplied);
-}
 
-function changeQuantity(index, amount) {
-    cart[index].quantity += amount;
-    if (cart[index].quantity <= 0) cart.splice(index, 1);
-    saveCart(); renderAll();
-}
 
-function renderCheckoutSummary() {
-    const items = document.getElementById('checkout-items');
-    items.innerHTML = '';
-    cart.forEach(item => {
-        const row = document.createElement('div'); row.className = 'checkout-item-row';
-        const name = document.createElement('span'); name.textContent = `${item.quantity} × ${item.name}`;
-        const price = document.createElement('strong'); price.textContent = peso(item.price * item.quantity);
-        row.append(name, price); items.append(row);
-    });
-    document.getElementById('checkout-subtotal').textContent = peso(subtotal());
-    document.getElementById('checkout-discount').textContent = `−${peso(discount())}`;
-    document.getElementById('checkout-tip').textContent = peso(tipAmount());
-    document.getElementById('checkout-total').textContent = peso(total());
-}
+    /* ---------- details ---------- */
 
-function renderAll() { renderCart(); renderCheckoutSummary(); }
-
-document.getElementById('apply-promo').addEventListener('click', () => {
-    const code = document.getElementById('promo-code').value.trim().toUpperCase();
-    const message = document.getElementById('promo-message');
-    if (code === 'PADRE10') { promoApplied = true; localStorage.setItem(PROMO_KEY, code); }
-    else { promoApplied = false; localStorage.removeItem(PROMO_KEY); }
-    message.textContent = promoApplied ? 'PADRE10 applied: 10% discount added.' : 'That code is not valid. Try PADRE10.';
-    message.classList.toggle('success-message', promoApplied);
-    renderAll();
-});
-
-document.getElementById('checkout-button').addEventListener('click', () => {
-    if (!cart.length) return;
-    document.getElementById('cart-view').hidden = true;
-    document.getElementById('checkout-view').hidden = false;
-    updateStep(2); renderCheckoutSummary(); window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-document.getElementById('back-to-cart').addEventListener('click', () => {
-    document.getElementById('checkout-view').hidden = true;
-    document.getElementById('cart-view').hidden = false;
-    updateStep(1); window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-function updateFulfillment() {
-    const selected = document.querySelector('input[name="fulfillment"]:checked').value;
-    const pickup = document.getElementById('pickup-fields');
-    const delivery = document.getElementById('delivery-fields');
-    pickup.hidden = selected !== 'Pickup'; delivery.hidden = selected !== 'Delivery';
-    document.getElementById('pickup-location').required = selected === 'Pickup';
-    document.getElementById('delivery-address').required = selected === 'Delivery';
-    document.getElementById('ready-status-label').textContent = selected === 'Pickup' ? 'Ready for Pickup' : 'Out for Delivery';
-}
-document.querySelectorAll('input[name="fulfillment"]').forEach(input => input.addEventListener('change', updateFulfillment));
-
-document.querySelectorAll('.tip-button').forEach(button => button.addEventListener('click', () => {
-    tipPercent = Number(button.dataset.tip); document.getElementById('custom-tip').value = '';
-    document.querySelectorAll('.tip-button').forEach(item => item.classList.toggle('selected', item === button));
-    renderCheckoutSummary();
-}));
-document.getElementById('custom-tip').addEventListener('input', event => {
-    const value = Number(event.target.value);
-    if (event.target.value === '') tipPercent = 0;
-    else tipPercent = Math.min(100, Math.max(0, value));
-    document.querySelectorAll('.tip-button').forEach(button => button.classList.remove('selected'));
-    renderCheckoutSummary();
-});
-
-document.getElementById('checkout-form').addEventListener('submit', event => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const error = document.getElementById('checkout-error');
-    if (!cart.length) { error.textContent = 'Your cart is empty. Add an item before placing an order.'; return; }
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const reference = `PCR-${Date.now().toString().slice(-6)}`;
-    const fulfillment = data.get('fulfillment');
-    const destination = fulfillment === 'Pickup' ? data.get('pickupLocation') : data.get('deliveryAddress');
-    const details = document.getElementById('confirmation-details');
-    details.innerHTML = '';
     const rows = [
-        ['Customer', data.get('customerName')], ['Order type', fulfillment],
-        [fulfillment === 'Pickup' ? 'Pickup branch' : 'Delivery address', destination],
-        ['Payment preference', data.get('payment')], ['Estimated total', peso(total())]
+        ['Order type', order.fulfillment],
+        [order.fulfillment === 'Delivery' ? 'Delivery address' : 'Pickup location', order.destination],
+        ['Payment', order.payment.detail ? `${order.payment.method} ${order.payment.detail}` : order.payment.method],
+        ['Name', order.customer.name],
+        ['Phone', order.customer.phone],
+        ['Placed', `${PCROrders.dateText(order.createdAt)}, ${PCROrders.timeText(order.createdAt)}`]
     ];
-    rows.forEach(([label, value]) => {
-        const row = document.createElement('div'); row.className = 'confirmation-detail-row';
-        const left = document.createElement('span'); left.textContent = label;
-        const right = document.createElement('strong'); right.textContent = value;
-        row.append(left, right); details.append(row);
+
+    $('order-info').replaceChildren(...rows.map(([label, value]) => {
+        const row = make('div', 'order-info-row');
+        row.append(make('span', 'order-info-label', label), make('strong', 'order-info-value', value));
+        return row;
+    }));
+
+
+    /* ---------- status tracker (moves on with time) ---------- */
+
+    const steps = [...document.querySelectorAll('#order-status-panel .status-container')];
+    const labels = PCROrders.statusLabels(order);
+    steps.forEach((step, i) => {
+        step.querySelector('.stat-label').textContent = labels[i];
     });
-    document.getElementById('order-reference').textContent = reference;
-    document.getElementById('checkout-view').hidden = true;
-    document.getElementById('confirmation-view').hidden = false;
-    updateStep(3); window.scrollTo({ top: 0, behavior: 'smooth' });
-    // The submitted cart is cleared only after the demo confirmation is shown.
-    localStorage.removeItem(CART_KEY); localStorage.removeItem(PROMO_KEY);
-});
 
-function updateStep(active) {
-    document.querySelectorAll('[data-step-indicator]').forEach(step => {
-        const number = Number(step.dataset.stepIndicator);
-        step.classList.toggle('active', number === active);
-        step.classList.toggle('completed', number < active);
-    });
-}
+    let timer = null;
 
-document.getElementById('new-order-button').addEventListener('click', () => {
-    cart = []; promoApplied = false; tipPercent = 0; saveCart();
-    document.getElementById('confirmation-view').hidden = true;
-    document.getElementById('cart-view').hidden = false;
-    document.getElementById('promo-code').value = '';
-    document.getElementById('checkout-form').reset();
-    document.getElementById('checkout-error').textContent = '';
-    document.querySelectorAll('.tip-button').forEach(button => button.classList.toggle('selected', button.dataset.tip === '0'));
-    updateFulfillment(); updateStep(1); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+    function renderStatus() {
+        const current = PCROrders.statusIndex(order);
+        const finished = current === steps.length - 1;
 
-updateFulfillment(); renderAll();
+        steps.forEach((step, i) => {
+            // everything before the current step is done; once it is all over, every step is done
+            step.classList.toggle('done', i < current || finished);
+            step.classList.toggle('active', i === current && !finished);
+        });
+
+        $('status-note').textContent = PCROrders.STATUS_NOTES[labels[current]] || '';
+
+        if (finished) clearInterval(timer);                // nothing left to change
+    }
+
+    renderStatus();
+    timer = setInterval(renderStatus, 1000);
+})();
