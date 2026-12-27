@@ -200,3 +200,32 @@
 
 ***
 
+#
+
+┌──────────────────────────────────────────────┐
+│ HEADER (fixed, 70px)                         │
+├──────────────────────────────────────────────┤
+│ 1. HERO  full-bleed, parallax image          │
+│    [headline + Pickup/Delivery + START ORDER]│
+├──────────────────────────────────────────────┤
+│ 2. INFO STRIP hrs | pickup | delivery | wher │
+├──────────────────────────────────────────────┤
+│ 3. MENU CATEGORIES   drag carousel           │
+├──────────────────────────────────────────────┤
+│ 4. CUSTOMER FAVORITES   4-column card grid   │
+├──────────────────────────────────────────────┤
+│ 5. SPOTLIGHT: MANUAL BREW   (dark band)      │
+│    [image | text + CTA]                      │
+├──────────────────────────────────────────────┤
+│ 6. HOW ORDERING WORKS   4 steps + connector  │
+├──────────────────────────────────────────────┤
+│ 7. ALL-DAY FOOD   photo mosaic               │
+├──────────────────────────────────────────────┤
+│ 8. REVIEWS   rating summary + 3 cards        │
+├──────────────────────────────────────────────┤
+│ 9. STORY + VISIT US   [text | hours + map]   │
+├──────────────────────────────────────────────┤
+│ 10. FINAL CTA BAND   (dark)                  │
+├──────────────────────────────────────────────┤
+│ FOOTER   4 columns + bottom bar              │
+└──────────────────────────────────────────────┘

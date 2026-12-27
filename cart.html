@@ -43,137 +43,19 @@
         <section class="cart-content">
             <div class="cart-header flex-row spread">
                 <h1>Your Cart</h1>
-                <button class="btn-add">+</button>
+                <a class="hide-decorations" href="./menu.html">
+                    <button class="btn-add">+</button>
+                </a>
             </div>
 
-            <div class="cart-item">
-                <div class="col-4">
-                    <div class="mini-thumbnail">
-                        <img src="./x.png" alt="Mini Item Image" class="splash-img">
-                    </div>
+            <div id="cart-list"></div>
 
-                    <div class="flex-col">
-                        <p class="cart-item-name">Food Item Name</p>
-
-                        <p class="cart-item-details">Lorem, Ipsum, Dolor, Sit, Amet, Tema, Tis, Rolod</p>
-                    </div>
-
-                    <div class="flex-col">
-                        <div class="quantifier col-adapt">
-                            <button class="quantity-btn">-</button>
-                            <p class="quantity-value">1</p>
-                            <button class="quantity-btn">+</button>
-                        </div>
-
-                        <p class="cart-price">₱167</p>
-                    </div>
-
-                    <button class="btn-remove">REMOVE</button>
-                </div>
-            </div>
-
-            <div class="cart-item">
-                <div class="col-4">
-                    <div class="mini-thumbnail">
-                        <img src="./x.png" alt="Mini Item Image" class="splash-img">
-                    </div>
-
-                    <div class="flex-col">
-                        <p class="cart-item-name">Food Item Name</p>
-
-                        <p class="cart-item-details">Lorem, Ipsum, Dolor, Sit, Amet, Tema, Tis, Rolod</p>
-                    </div>
-
-                    <div class="flex-col">
-                        <div class="quantifier col-adapt">
-                            <button class="quantity-btn">-</button>
-                            <p class="quantity-value">1</p>
-                            <button class="quantity-btn">+</button>
-                        </div>
-
-                        <p class="cart-price">₱167</p>
-                    </div>
-
-                    <button class="btn-remove">REMOVE</button>
-                </div>
-            </div>
-
-            <div class="cart-item">
-                <div class="col-4">
-                    <div class="mini-thumbnail">
-                        <img src="./x.png" alt="Mini Item Image" class="splash-img">
-                    </div>
-
-                    <div class="flex-col">
-                        <p class="cart-item-name">Food Item Name</p>
-
-                        <p class="cart-item-details">Lorem, Ipsum, Dolor, Sit, Amet, Tema, Tis, Rolod</p>
-                    </div>
-
-                    <div class="flex-col">
-                        <div class="quantifier col-adapt">
-                            <button class="quantity-btn">-</button>
-                            <p class="quantity-value">1</p>
-                            <button class="quantity-btn">+</button>
-                        </div>
-
-                        <p class="cart-price">₱167</p>
-                    </div>
-
-                    <button class="btn-remove">REMOVE</button>
-                </div>
-            </div>
-
-            <div class="cart-item">
-                <div class="col-4">
-                    <div class="mini-thumbnail">
-                        <img src="./x.png" alt="Mini Item Image" class="splash-img">
-                    </div>
-
-                    <div class="flex-col">
-                        <p class="cart-item-name">Food Item Name</p>
-
-                        <p class="cart-item-details">Lorem, Ipsum, Dolor, Sit, Amet, Tema, Tis, Rolod</p>
-                    </div>
-
-                    <div class="flex-col">
-                        <div class="quantifier col-adapt">
-                            <button class="quantity-btn">-</button>
-                            <p class="quantity-value">1</p>
-                            <button class="quantity-btn">+</button>
-                        </div>
-
-                        <p class="cart-price">₱167</p>
-                    </div>
-
-                    <button class="btn-remove">REMOVE</button>
-                </div>
-            </div>
-
-            <div class="cart-item">
-                <div class="col-4">
-                    <div class="mini-thumbnail">
-                        <img src="./x.png" alt="Mini Item Image" class="splash-img">
-                    </div>
-
-                    <div class="flex-col">
-                        <p class="cart-item-name">Food Item Name</p>
-
-                        <p class="cart-item-details">Lorem, Ipsum, Dolor, Sit, Amet, Tema, Tis, Rolod</p>
-                    </div>
-
-                    <div class="flex-col">
-                        <div class="quantifier col-adapt">
-                            <button class="quantity-btn">-</button>
-                            <p class="quantity-value">1</p>
-                            <button class="quantity-btn">+</button>
-                        </div>
-
-                        <p class="cart-price">₱167</p>
-                    </div>
-
-                    <button class="btn-remove">REMOVE</button>
-                </div>
+            <div id="cart-empty" class="cart-empty" hidden>
+                <p class="cart-empty-title">Your cart is empty.</p>
+                <p class="subtext">Pick something from the menu and it'll show up here.</p>
+                <a class="hide-decorations" href="./menu.html">
+                    <button class="btn-dark">Browse the Menu</button>
+                </a>
             </div>
         </section>
 
@@ -182,68 +64,54 @@
                 <h1 class="receipt-header">Order Summary</h1>
                 <br>
 
-                <div class="receipt-item-line">
-                    <div class="item-linelabel">Food Item Name</div>
-                    <p class="item-lineprice">₱167</p>
-                </div>
-
-                <div class="receipt-item-line">
-                    <div class="item-linelabel">Food Item Name</div>
-                    <p class="item-lineprice">₱167</p>
-                </div>
-
-                <div class="receipt-item-line">
-                    <div class="item-linelabel">Food Item Name</div>
-                    <p class="item-lineprice">₱167</p>
-                </div>
-
-                <div class="receipt-item-line">
-                    <div class="item-linelabel">Food Item Name</div>
-                    <p class="item-lineprice">₱167</p>
-                </div>
-
-                <div class="receipt-item-line">
-                    <div class="item-linelabel">Food Item Name</div>
-                    <p class="item-lineprice">₱167</p>
-                </div>
-
-
-
-                <!-- <div class="receipt-item-line">
-                    <div class="item-linelabel">Food Item Name (5)</div>
-                    <p class="item-lineprice">₱835</p>
-                </div> -->
+                <div id="receipt-items"></div>
 
                 <div class="receipt-line">
                     <div class="linelabel">Subtotal</div>
-                    <p class="lineprice">₱835</p>
+                    <p class="lineprice" id="receipt-subtotal">₱0</p>
                 </div>
 
                 <div class="receipt-line">
-                    <div class="linelabel">Discount</div>
-                    <p class="lineprice">-₱0</p>
+                    <div class="linelabel" id="receipt-discount-label">Discount</div>
+                    <p class="lineprice" id="receipt-discount">-₱0</p>
                 </div>
 
                 <div class="receipt-line totalline">
                     <div class="totallabel">TOTAL</div>
-                    <p class="totalprice">₱835</p>
+                    <p class="totalprice" id="receipt-total">₱0</p>
                 </div>
 
                 <div class="receipt-action flex-col">
                     <div class="promocode-label">Promo Code</div>
                     <div class="flex-row center-v">
-                        <input type="text" placeholder="Enter promo code..." class="form-input">
-                        <button class="apply-code-btn">Apply</button>
+                        <input 
+                            type="text"
+                            id="promo-input"
+                            placeholder="Enter promo code..."
+                            class="form-input"
+                            autocomplete="off"
+                            autocapitalize="characters"
+                            spellcheck="false"
+                        >
+                        
+                        <button type="button" id="promo-btn" class="apply-code-btn">
+                            Apply
+                        </button>
                     </div>
-                    <p class="err">Message here if code is invalid</p>
+                    <p id="promo-msg" class="err" role="status"></p>
                 </div>
             </div>
 
             <form action="./checkout.html">
-                <button class="receipt-confirm-btn">PROCEED TO CHECKOUT</button>
+                <button class="receipt-confirm-btn" id="checkout-btn">
+                    PROCEED TO CHECKOUT
+                </button>
             </form>
         </div>
     </div>
+
+    <script src="./js/cart-store.js"></script>
+    <script src="./js/cart.js"></script>
 </body>
 
 </html>
