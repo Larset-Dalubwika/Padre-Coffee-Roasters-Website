@@ -13,14 +13,15 @@ promocodes: GUINOBATAN, BIKOL
 
 # ERRORS:
 - The tip line in the scripts and the `checkout.html` and `order.html` doesn't sync with the cart page input
-- the bar thingy in `order.html` is still non-functional
+- the bar below the progress bar in `order.html` is still non-functional, it's supposed to be a demo timer that fills up every 10s; every time the current stage progresses
 - the progress bar (the one with numbers) in `order.html` isn't synced to the `orders-store.js` timer; it's used in `order-list.html` for the status transitions
-- poor user flow in the selection pages (not big but it's frustrating enough to include here)
-- orderlist statuses should be differentiated with colours so the transitions are more prominent
+- poor user flow in the selection pages (not a big deal, but it's frustrating enough to include here)
+- orderlist statuses should be differentiated with colours so that the transitions are more prominent
 - orderlist status transitions should have an animation, perhaps I'll make the element a mask and make it slide down like the index titles...
 - stylesheet is ~~messy~~ fine
 - the default empty placeholder of `cart.html` might need some refurbishing
-- picking "cash" as the payment option should hide the crad number field
+- picking "cash" as the payment option should hide the card number field
+- put the toast in `menu.html` instead of the selection pages themselves, but it will need a lot of stylesheet changes (also the scripts need to be changed but that's the AI's job, not my problem)
 
 
 # AI TRANSPARENCY
