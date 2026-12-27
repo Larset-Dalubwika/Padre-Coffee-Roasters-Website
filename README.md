@@ -20,6 +20,7 @@ promocodes: GUINOBATAN, BIKOL
 - orderlist status transitions should have an animation, perhaps I'll make the element a mask and make it slide down like the index titles...
 - stylesheet is ~~messy~~ fine
 - the default empty placeholder of `cart.html` might need some refurbishing
+- picking "cash" as the payment option should hide the crad number field
 
 
 # AI TRANSPARENCY
